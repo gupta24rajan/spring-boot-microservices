@@ -1,8 +1,7 @@
 package com.lcom.rating.Entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.lcom.hotel.entities.Hotel;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -23,4 +22,9 @@ public class Rating {
     private String hotelId;
     private int rating;
     private String feedback;
+
+    @Transient
+    @ManyToOne
+    @JoinColumn(name = "hotel_id")
+    private Hotel hotel;
 }
