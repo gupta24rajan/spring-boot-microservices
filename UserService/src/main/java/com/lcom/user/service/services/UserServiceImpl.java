@@ -1,10 +1,14 @@
 package com.lcom.user.service.services;
 
+//import com.lcom.hotel.entities.Hotel;
+//import com.lcom.hotel.services.HotelService;
+
 import com.lcom.hotel.entities.Hotel;
 import com.lcom.rating.Entities.Rating;
 import com.lcom.user.service.entities.User;
 
 import com.lcom.user.service.execption.ResourceNotFoundException;
+import com.lcom.user.service.externalServices.HotelService;
 import com.lcom.user.service.repository.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,6 +32,9 @@ public class UserServiceImpl  implements UserService {
 
     @Autowired
     private RestTemplate restTemplate;
+
+    @Autowired
+    private HotelService hotelService;
 
     @Override
     public User saveUser(User user) {
@@ -64,11 +71,15 @@ public class UserServiceImpl  implements UserService {
         // 4. Loop through the properly cast Rating objects to fetch Hotel details
         List<Rating> ratingWithHotelList = ratingsOfUser.stream().map(rating -> {
               // Build the dynamic URL using the hotel name registered in Eureka
-              String hotelUrl = "http://HOTEL-SERVICE/hotels/" + rating.getHotelId();
+          //    String hotelUrl = "http://HOTEL-SERVICE/hotels/" + rating.getHotelId();
 
         // Make the network call to fetch hotel details
             // Fetch and map the Hotel details cleanly
-        Hotel hotel = restTemplate.getForObject(hotelUrl, Hotel.class);
+      //  Hotel hotel = restTemplate.getForObject(hotelUrl, Hotel.class);
+
+
+            Hotel hotel = hotelService.getHotel(rating.getHotelId());
+
 
         // Set the fetched hotel data into the current rating object
         rating.setHotel(hotel);
