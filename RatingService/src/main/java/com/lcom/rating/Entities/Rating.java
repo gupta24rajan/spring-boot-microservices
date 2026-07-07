@@ -2,16 +2,14 @@ package com.lcom.rating.Entities;
 
 import com.lcom.hotel.entities.Hotel;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 @Entity
 @Table(name ="user_rating")
 public class Rating {
